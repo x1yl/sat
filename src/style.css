@@ -223,7 +223,6 @@ input::placeholder {
   background: var(--canvas-night);
 }
 .hero-inner {
-  max-width: 1200px;
   width: 100%;
   display: flex;
   flex-direction: column;
@@ -299,8 +298,6 @@ input::placeholder {
 }
 .band-inner {
   width: 100%;
-  max-width: 1280px;
-  margin: 0 auto;
 }
 .band-head {
   display: flex;
@@ -426,8 +423,7 @@ input::placeholder {
   padding: 32px 32px;
 }
 .footer-inner {
-  max-width: 1280px;
-  margin: 0 auto;
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -802,8 +798,7 @@ input::placeholder {
   overflow-y: auto;
 }
 .question-col {
-  max-width: 860px;
-  margin: 0 auto;
+  width: 100%;
 }
 .card {
   background: var(--canvas-night-soft);
