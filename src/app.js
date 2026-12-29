@@ -727,9 +727,9 @@
     const q = state.filtered[state.index];
     if (!q) {
       els.questionCol.innerHTML = `<div class="empty-state">No questions match the current filters.</div>`;
-      els.crumb.textContent = "—";
+      els.crumb.textContent = "–";
       els.qCounter.textContent = "0 / 0";
-      els.diffTag.textContent = "—";
+      els.diffTag.textContent = "–";
       els.diffTag.className = "diff-tag";
       els.prevBtn.disabled = true;
       els.nextBtnTop.disabled = true;
@@ -738,7 +738,7 @@
 
     els.crumb.innerHTML = `${q.domain}<span class="sep">/</span>${q.skill}`;
     els.qCounter.textContent = `Question Id ${q.uid.split("_").pop()}`;
-    els.diffTag.textContent = q.difficulty || "—";
+    els.diffTag.textContent = q.difficulty || "–";
     els.diffTag.className = "diff-tag " + (q.difficulty || "");
 
     els.prevBtn.disabled = state.index === 0;
@@ -797,7 +797,7 @@
     if (existingAnswer) {
       feedbackHtml = `<div class="feedback-banner ${existingAnswer.correct ? "correct" : "incorrect"}">
         <span class="mark">${existingAnswer.correct ? "✓" : "✗"}</span>
-        <span>${existingAnswer.correct ? "Correct." : `Not quite — correct answer: ${q.correct}`}</span>
+        <span>${existingAnswer.correct ? "Correct." : `Not quite. Correct answer: ${q.correct}`}</span>
       </div>`;
       rationaleHtml = `<div class="rationale-wrap">
         <div class="rationale-label">Explanation</div>
@@ -1194,8 +1194,23 @@
     });
   }
 
+  // theme toggle (persisted in localStorage as kz-theme)
+  function setupThemeToggle() {
+    const btn = document.getElementById("themeToggle");
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      const next =
+        document.documentElement.dataset.theme === "light" ? "dark" : "light";
+      document.documentElement.dataset.theme = next;
+      try {
+        localStorage.setItem("kz-theme", next);
+      } catch (e) {}
+    });
+  }
+
   // init
   els.app = document.querySelector(".app");
+  setupThemeToggle();
   state.questionOrder = getQuestionOrder();
   loadUiState();
   loadAnswersState();

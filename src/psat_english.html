@@ -3,25 +3,25 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>PSAT English — Practice Set</title>
+    <title>PSAT English · Practice Set</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="alternate icon" href="./favicon.ico" type="image/x-icon" />
+    <meta name="theme-color" content="#000000" />
     <script>
       (function () {
         try {
           var t = localStorage.getItem("kz-theme");
           var d = t
             ? t === "dark"
-            : matchMedia("(prefers-color-scheme: dark)").matches;
+            : !window.matchMedia("(prefers-color-scheme: light)").matches;
           document.documentElement.dataset.theme = d ? "dark" : "light";
-        } catch (e) {}
+        } catch (e) {
+          document.documentElement.dataset.theme = "dark";
+        }
       })();
     </script>
-    <meta name="theme-color" content="#f5f4ef" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="preload" href="./fonts/D-DIN-Bold.woff" as="font" type="font/woff" crossorigin />
+    <link rel="preload" href="./fonts/D-DIN.woff" as="font" type="font/woff" crossorigin />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
@@ -182,10 +182,8 @@
           </button>
         </div>
 
-        <div
-          style="flex: 1; display: flex; flex-direction: column; min-height: 0"
-        >
-          <div class="section-label">Answer sheet — click to jump</div>
+        <div class="answer-sheet">
+          <div class="section-label">Answer sheet · click to jump</div>
           <div class="bubble-map" id="bubbleMap"></div>
         </div>
       </aside>
@@ -194,49 +192,29 @@
         <div class="topbar">
           <button class="mobile-toggle" id="mobileToggle">Menu</button>
           <div class="topbar-meta">
-            <div class="topbar-crumb" id="crumb">—</div>
-            <div class="topbar-count" id="qCounter">—</div>
+            <div class="topbar-crumb" id="crumb">–</div>
+            <div class="topbar-count" id="qCounter">–</div>
             <button class="reference-btn" id="referenceBtn" type="button">
               Reference Sheet
             </button>
           </div>
-          <span class="diff-tag" id="diffTag">—</span>
+          <span class="diff-tag" id="diffTag">–</span>
           <button
-            class="theme-toggle"
+            class="theme-btn"
             id="themeToggle"
             type="button"
-            aria-label="Toggle theme"
+            aria-label="Toggle color theme"
+            title="Toggle color theme"
           >
-            <svg
-              class="ic-moon"
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></svg
-            ><svg
-              class="ic-sun"
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              style="display: none"
-            >
+            <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+            <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="4" />
-              <path
-                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
-              />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
             </svg>
           </button>
+
           <div class="nav-btns">
             <button class="nav-btn" id="prevBtn" title="Previous">←</button>
             <button class="nav-btn" id="nextBtnTop" title="Next">→</button>
@@ -346,28 +324,11 @@
     </div>
 
     <script src="psat_english.js"></script>
-    <script src="app.js"></script>
     <script>
-      (function () {
-        var b = document.getElementById("themeToggle");
-        function paint() {
-          var d = document.documentElement.dataset.theme === "dark";
-          b.querySelector(".ic-moon").style.display = d ? "none" : "block";
-          b.querySelector(".ic-sun").style.display = d ? "block" : "none";
-        }
-        b.addEventListener("click", function () {
-          var next =
-            document.documentElement.dataset.theme === "dark"
-              ? "light"
-              : "dark";
-          document.documentElement.dataset.theme = next;
-          try {
-            localStorage.setItem("kz-theme", next);
-          } catch (e) {}
-          paint();
-        });
-        paint();
-      })();
+      if (typeof QUESTIONS === "undefined" || !Array.isArray(QUESTIONS)) {
+        window.QUESTIONS = [];
+      }
     </script>
+    <script src="app.js"></script>
   </body>
 </html>

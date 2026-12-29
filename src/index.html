@@ -4,235 +4,178 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>SAT Practice</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="alternate icon" href="./favicon.ico" type="image/x-icon" />
     <meta
       name="description"
-      content="SAT and PSAT practice — College Board question bank with answer sheets, Desmos, and score tracking."
+      content="SAT and PSAT practice: College Board question bank with answer sheets, Desmos, and score tracking."
     />
+    <meta name="theme-color" content="#000000" />
     <script>
       (function () {
         try {
           var t = localStorage.getItem("kz-theme");
           var d = t
             ? t === "dark"
-            : matchMedia("(prefers-color-scheme: dark)").matches;
+            : !window.matchMedia("(prefers-color-scheme: light)").matches;
           document.documentElement.dataset.theme = d ? "dark" : "light";
-        } catch (e) {}
+        } catch (e) {
+          document.documentElement.dataset.theme = "dark";
+        }
       })();
     </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700;800&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="preload" href="./fonts/D-DIN-Bold.woff" as="font" type="font/woff" crossorigin />
+    <link rel="preload" href="./fonts/D-DIN.woff" as="font" type="font/woff" crossorigin />
     <link rel="stylesheet" href="style.css" />
-    <style>
-      .landing {
-        max-width: 880px;
-        margin: 0 auto;
-        padding: 40px 20px 80px;
-      }
-      .hero {
-        text-align: center;
-        margin: 40px 0 44px;
-      }
-      .hero .eyebrow {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 11px;
-        font-weight: 700;
-        letter-spacing: 0.16em;
-        text-transform: uppercase;
-        color: var(--ink-soft);
-      }
-      .hero h1 {
-        font-family: "Fraunces", Georgia, serif;
-        font-size: 42px;
-        font-weight: 700;
-        letter-spacing: -0.01em;
-        margin: 10px 0 8px;
-      }
-      .hero p {
-        color: var(--ink-soft);
-        font-size: 15px;
-        margin: 0;
-      }
-      .pick {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-        gap: 14px;
-      }
-      .pick a {
-        display: block;
-        text-decoration: none;
-        color: inherit;
-        background: var(--surface);
-        border: 1.5px solid var(--ink);
-        border-radius: 12px;
-        padding: 20px;
-        box-shadow: 5px 5px 0 color-mix(in srgb, var(--ink) 80%, transparent);
-        transition:
-          transform 0.14s ease,
-          box-shadow 0.14s ease;
-      }
-      .pick a:hover {
-        transform: translate(-3px, -3px);
-        box-shadow: 8px 8px 0 color-mix(in srgb, var(--brand) 50%, transparent);
-        border-color: var(--brand);
-      }
-      .pick .tag {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 10px;
-        font-weight: 800;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        color: var(--brand);
-      }
-      .pick h2 {
-        font-family: "Fraunces", Georgia, serif;
-        font-size: 22px;
-        margin: 6px 0 6px;
-      }
-      .pick p {
-        margin: 0 0 12px;
-        color: var(--ink-soft);
-        font-size: 13.5px;
-      }
-      .pick .count {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 12px;
-        font-weight: 700;
-        color: var(--ink-soft);
-      }
-      .note {
-        text-align: center;
-        color: var(--ink-soft);
-        font-size: 12.5px;
-        margin-top: 34px;
-      }
-    </style>
   </head>
   <body>
-    <div class="app">
-      <main class="main" style="min-height: 100vh">
-        <div class="topbar" style="position: static">
-          <div class="topbar-meta">
-            <div class="topbar-crumb">SAT &amp; PSAT Practice</div>
-          </div>
-          <button
-            class="theme-toggle"
-            id="themeToggle"
-            type="button"
-            aria-label="Toggle theme"
-          >
-            <svg
-              class="ic-moon"
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></svg
-            ><svg
-              class="ic-sun"
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              style="display: none"
-            >
-              <circle cx="12" cy="12" r="4" />
-              <path
-                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
-              />
-            </svg>
-          </button>
-        </div>
+    <header class="landing-nav" id="landingNav">
+      <a class="landing-brand" href="#top">SAT / PSAT PRACTICE</a>
+      <div class="nav-right">
+        <button
+          class="theme-btn"
+          id="themeToggle"
+          type="button"
+          aria-label="Toggle color theme"
+          title="Toggle color theme"
+        >
+          <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+        </button>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#sections">Sections</a>
+          <a href="https://kevinzheng.fyi" target="_blank" rel="noopener">Portfolio</a>
+        </nav>
+      </div>
+    </header>
 
-        <div class="landing">
-          <div class="hero">
-            <div class="eyebrow">College Board Question Bank</div>
-            <h1>Pick a section.</h1>
-            <p>
-              Every question with its answer and rationale, plus Desmos, a
-              reference sheet, and score tracking.
-            </p>
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-inner">
+          <p class="eyebrow">College Board Question Bank</p>
+          <h1 id="hero-title">Every question. Every rationale.</h1>
+          <p class="lead">
+            Every question with its answer and rationale, plus Desmos, a
+            reference sheet, and score tracking.
+          </p>
+          <a class="btn-ghost" href="#sections">Pick a section</a>
+        </div>
+      </section>
+
+      <section class="band" id="sections" aria-labelledby="sections-title">
+        <div class="band-inner">
+          <div class="band-head">
+            <h2 id="sections-title">Pick a section</h2>
+            <p>Four question banks: SAT and PSAT, Math and English. Progress is saved per section in your browser.</p>
           </div>
 
           <div class="pick">
             <a href="math.html">
-              <div class="tag">SAT</div>
-              <h2>Math</h2>
+              <div class="pick-top">
+                <span class="pick-index">01</span>
+                <span class="tag">SAT</span>
+              </div>
+              <h3>Math</h3>
               <p>
-                Algebra, advanced math, geometry &amp; trig — multiple choice
+                Algebra, advanced math, geometry &amp; trig · multiple choice
                 and student-produced responses.
               </p>
-              <div class="count" data-bank="math.js">…</div>
+              <div class="pick-foot">
+                <span class="count" data-bank="math.js">…</span>
+                <span class="pick-arrow" aria-hidden="true">→</span>
+              </div>
             </a>
             <a href="english.html">
-              <div class="tag">SAT</div>
-              <h2>English</h2>
+              <div class="pick-top">
+                <span class="pick-index">02</span>
+                <span class="tag">SAT</span>
+              </div>
+              <h3>English</h3>
               <p>
                 Reading and writing: central ideas, craft &amp; structure,
                 expression of ideas, conventions.
               </p>
-              <div class="count" data-bank="english.js">…</div>
+              <div class="pick-foot">
+                <span class="count" data-bank="english.js">…</span>
+                <span class="pick-arrow" aria-hidden="true">→</span>
+              </div>
             </a>
             <a href="psat_math.html">
-              <div class="tag">PSAT</div>
-              <h2>Math</h2>
+              <div class="pick-top">
+                <span class="pick-index">03</span>
+                <span class="tag">PSAT</span>
+              </div>
+              <h3>Math</h3>
               <p>
-                The same skills at PSAT difficulty — great warm-up before the
+                The same skills at PSAT difficulty, a great warm-up before the
                 real thing.
               </p>
-              <div class="count" data-bank="psat_math.js">…</div>
+              <div class="pick-foot">
+                <span class="count" data-bank="psat_math.js">…</span>
+                <span class="pick-arrow" aria-hidden="true">→</span>
+              </div>
             </a>
             <a href="psat_english.html">
-              <div class="tag">PSAT</div>
-              <h2>English</h2>
+              <div class="pick-top">
+                <span class="pick-index">04</span>
+                <span class="tag">PSAT</span>
+              </div>
+              <h3>English</h3>
               <p>
                 Reading and writing practice from the PSAT/NMSQT &amp; PSAT 10
                 question bank.
               </p>
-              <div class="count" data-bank="psat_english.js">…</div>
+              <div class="pick-foot">
+                <span class="count" data-bank="psat_english.js">…</span>
+                <span class="pick-arrow" aria-hidden="true">→</span>
+              </div>
             </a>
           </div>
-
-          <p class="note">
-            Progress is saved per section in your browser. Import/export
-            settings from any section's sidebar.
-          </p>
         </div>
-      </main>
-    </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <span>© 2026 SAT Practice · sat.kevinzheng.fyi</span>
+        <nav aria-label="Footer">
+          <a href="#top">Top</a>
+          <a href="https://kevinzheng.fyi" target="_blank" rel="noopener">Portfolio</a>
+          <a href="https://github.com/x1yl/sat" target="_blank" rel="noopener">GitHub</a>
+        </nav>
+      </div>
+    </footer>
 
     <script>
-      // theme toggle
+      // nav darkens on scroll
       (function () {
-        var b = document.getElementById("themeToggle");
-        function paint() {
-          b.textContent =
-            document.documentElement.dataset.theme === "dark" ? "☀️" : "🌙";
+        var nav = document.getElementById("landingNav");
+        function onScroll() {
+          nav.classList.toggle("scrolled", window.scrollY > 24);
         }
-        b.addEventListener("click", function () {
+        window.addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
+      })();
+
+      // theme toggle (persisted in localStorage as kz-theme)
+      (function () {
+        var btn = document.getElementById("themeToggle");
+        if (!btn) return;
+        btn.addEventListener("click", function () {
           var next =
-            document.documentElement.dataset.theme === "dark"
-              ? "light"
-              : "dark";
+            document.documentElement.dataset.theme === "light"
+              ? "dark"
+              : "light";
           document.documentElement.dataset.theme = next;
           try {
             localStorage.setItem("kz-theme", next);
           } catch (e) {}
-          paint();
         });
-        paint();
       })();
 
       // live question counts per bank (count uid occurrences without executing the file)
@@ -242,9 +185,9 @@
             return r.ok ? r.text() : null;
           })
           .then(function (t) {
-            if (!t) return;
+            if (t === null) return;
             var n = (t.match(/(?:\"uid\"|uid)\s*:/g) || []).length;
-            el.textContent = n + " questions";
+            el.textContent = n ? n + " questions" : "No questions yet";
           })
           .catch(function () {
             el.textContent = "";
