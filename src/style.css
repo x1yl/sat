@@ -427,52 +427,25 @@ input::placeholder {
   width: 100%;
   max-width: 1360px;
   margin: 0 auto;
-  padding: 48px 32px 26px;
-}
-.footer-top {
+  padding: 28px 32px;
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
-  gap: 28px 48px;
+  gap: 12px 32px;
   flex-wrap: wrap;
-  padding-bottom: 28px;
-  border-bottom: 1px solid var(--hairline-on-dark);
 }
-.footer-brand {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  max-width: 400px;
-}
-.footer-brand-link {
-  align-self: flex-start;
-  font-family: var(--font-display);
-  font-size: 18px;
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: 2.4px;
-  text-transform: uppercase;
+.footer-copy {
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: 0.4px;
   color: var(--on-primary);
-  text-decoration: none;
-  white-space: nowrap;
-  transition: opacity 0.2s ease;
-}
-.footer-brand-link:hover {
-  opacity: 0.56;
-}
-.footer-tagline {
-  margin: 0;
-  font-size: 13px;
-  line-height: 1.65;
-  letter-spacing: 0.32px;
-  color: var(--on-primary);
-  opacity: 0.6;
+  opacity: 0.48;
 }
 .footer-links {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 20px 28px;
+  gap: 12px 24px;
 }
 .footer-links a {
   font-family: var(--font-body);
@@ -490,27 +463,6 @@ input::placeholder {
   opacity: 1;
   text-decoration: underline;
   text-underline-offset: 5px;
-}
-.footer-note {
-  margin: 22px 0 0;
-  max-width: 88ch;
-  font-size: 12px;
-  line-height: 1.65;
-  letter-spacing: 0.32px;
-  color: var(--on-primary);
-  opacity: 0.48;
-}
-.footer-legal {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px 24px;
-  flex-wrap: wrap;
-  margin-top: 20px;
-  font-size: 12px;
-  line-height: 1.5;
-  letter-spacing: 0.4px;
-  color: var(--on-primary);
-  opacity: 0.48;
 }
 
 /* --- app shell (practice pages) --- */
@@ -1365,14 +1317,10 @@ input::placeholder {
     padding: 112px 20px 48px;
   }
   .footer-inner {
-    padding: 38px 20px 24px;
-  }
-  .footer-top {
-    flex-direction: column;
-    gap: 24px;
+    padding: 24px 20px;
   }
   .footer-links {
-    gap: 14px 20px;
+    gap: 12px 20px;
   }
   .hero h1 {
     font-size: clamp(40px, 12vw, 48px);
